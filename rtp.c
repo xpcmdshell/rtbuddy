@@ -1,3 +1,11 @@
+/*
+ * RTBuddyV2 local DoS PoC
+ *
+ * Opens a connection to the RTBuddyV2 IOKit service and calls
+ * scalar method 0. The driver's this pointer is null, so any
+ * method call triggers a null pointer dereference and kernel panic.
+ */
+
 #include <IOKit/IOKitLib.h>
 #include <stdio.h>
 
